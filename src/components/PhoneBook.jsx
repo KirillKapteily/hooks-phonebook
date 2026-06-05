@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useState } from "react";
+import { nanoid } from "nanoid";
 
 export default function PhoneBook() {
     const [contactList, setContactList] = useState([]);
@@ -11,7 +12,7 @@ export default function PhoneBook() {
         event.preventDefault();
 
         const contact = {
-            id: Date.now(),
+            id: nanoid(),
             name: name,
             number: number
         }
@@ -23,7 +24,6 @@ export default function PhoneBook() {
         const filteredConts = contactList.filter(contact => contact.name.toLocaleLowerCase().includes(filter.toLocaleLowerCase()));
         console.log(filteredConts);
         console.log("cont list", contactList);
-        
         console.log(filter);
         
         setFilteredList(filteredConts)
@@ -86,7 +86,7 @@ export default function PhoneBook() {
                     {
                         contactList.map(contact => {
                             return (
-                                <li key={contact.id}> {contact.name}  {contact.number}
+                                <li key={contact.id}> {contact.name}  {contact.number} {contact.id}
                                     <button onClick={() => delContact(contact.id)}>Delete</button>
                                 </li>
                             )

@@ -4,7 +4,7 @@ export default function ContactList({ contactList, delContact }) {
             {
                 contactList.map(contact => {
                     return (
-                        <li key={contact.id}> {contact.name}  {contact.number}
+                        <li key={contact.id}> {contact.name}  {contact.number} 
                             <button onClick={() => delContact(contact.id)}>Delete</button>
                         </li>
                     )

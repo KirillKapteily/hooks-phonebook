@@ -7,7 +7,10 @@ import ContactList from "./components/ContactList";
 import FillterContact from "./components/FillterContact";
 
 function App() {
-  const [contactList, setContactList] = useState([]);
+  const [contactList, setContactList] = useState(() => {
+    const saved = localStorage.getItem("savedContacts")
+    return saved ? JSON.parse(saved) : []
+  });
   const [filteredList, setFilteredList] = useState([]);
   const [filter, setFilter] = useState("");
   const [name, setName] = useState("");
@@ -15,12 +18,17 @@ function App() {
 
   const hanndleSubmit = (event) => {
     event.preventDefault();
+
     console.log("cont list", contactList);
     const contact = {
       id: nanoid(),
       name,
       number
     }
+
+    const toSave = [...contactList, contact];
+
+    localStorage.setItem("savedContacts", JSON.stringify(toSave))
 
     const names = contactList.map(contact => contact.name);
 
